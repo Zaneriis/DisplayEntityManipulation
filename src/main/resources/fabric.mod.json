@@ -1,0 +1,23 @@
+{
+	"schemaVersion": 1,
+	"id": "dem",
+	"version": "${version}",
+	"name": "Display Entity Manipulation",
+	"description": "Éditeur client-only des display entities (text, block, item) : sélection, gizmo de déplacement/rotation/échelle, panneau de propriétés, création, duplication, annuler/rétablir.",
+	"authors": ["Zaneriis"],
+	"contact": { "sources": "https://github.com/Zaneriis/DisplayEntityManipulation" },
+	"license": "MIT",
+	"environment": "client",
+	"entrypoints": {
+		"client": ["fr.zaneriis.dem.DemClient"]
+	},
+	"mixins": [
+		{ "config": "dem.mixins.json", "environment": "client" }
+	],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.3",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}

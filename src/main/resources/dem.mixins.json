@@ -1,0 +1,12 @@
+{
+	"required": true,
+	"package": "fr.zaneriis.dem.mixin",
+	"compatibilityLevel": "JAVA_25",
+	"client": [
+		"DisplayAccessor",
+		"EntityInvoker",
+		"LevelExtractorMixin",
+		"MinecraftMixin"
+	],
+	"injectors": { "defaultRequire": 1 }
+}
