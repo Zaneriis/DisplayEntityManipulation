@@ -1,17 +1,31 @@
 # Display Entity Manipulation
 
-Mod Fabric **client-only** pour Minecraft **26.3** : un éditeur de display entities (text, block, item) inspiré d'Axiom, sans le reste d'Axiom.
+[![Build](https://github.com/Zaneriis/DisplayEntityManipulation/actions/workflows/build.yml/badge.svg)](https://github.com/Zaneriis/DisplayEntityManipulation/actions/workflows/build.yml)
 
-## Utilisation
-- `G` : activer/désactiver l'éditeur (touches modifiables dans les contrôles, catégorie « Display Entity Manipulation »).
-- Clic gauche : sélectionner une display entity, ou tirer une poignée du gizmo.
-- `R` : changer d'outil (déplacer / tourner / échelle). Maintenir `Alt` pendant le tirage : magnétisme (1/16 de bloc, 15°).
-- Clic droit sur une display, ou `I` : panneau de propriétés (position, rotation, billboard, luminosité, glow, ombre, transformation complète, texte, bloc, item…).
-- `N` : créer une text/block/item display où tu vises.
-- `Ctrl+D` dupliquer, `Suppr` supprimer, `Ctrl+Z` annuler, `Ctrl+Y` / `Ctrl+Maj+Z` rétablir.
+A **client-side Fabric mod for Minecraft 26.3** to edit display entities (text, block and item displays) in the world, in the spirit of Axiom's display tools but without anything else. No server mod required.
 
-## Fonctionnement
-Tout est client-side : le mod n'a besoin d'aucun mod serveur. Les modifications sont envoyées avec les commandes vanilla `/data merge entity`, `/summon` et `/kill`, donc il faut avoir la permission de les utiliser (op ou solo avec triche).
+## Features
+- Select any display entity with an accurate oriented-box raycast (billboard and transformation included).
+- Move / rotate / scale gizmo with axis and plane handles; hold `Alt` to snap (1/16 block, 15°).
+- Properties panel: position, rotation, billboard, brightness, glow, shadow, interpolation, full transformation, text (`&` codes or SNBT/JSON components), block state and item (including the held item with its components).
+- Create, duplicate and delete display entities, with undo/redo.
 
-## Build
-Java 25 requis : `./gradlew build` → `build/libs/display-entity-manipulation-1.0.0.jar`.
+## Controls (rebindable)
+| Key | Action |
+|---|---|
+| `G` | Toggle the editor |
+| Left click | Select / drag a gizmo handle |
+| Right click or `I` | Properties panel |
+| `R` | Cycle tool |
+| `N` | Create a display entity where you aim |
+| `Ctrl+D` / `Delete` | Duplicate / delete |
+| `Ctrl+Z` / `Ctrl+Y` | Undo / redo |
+
+## How it works
+Changes are sent with vanilla commands (`/data merge entity`, `/summon`, `/kill`), so you need permission to run them (operator, or singleplayer with cheats). Nothing else is installed on the server.
+
+## Requirements
+Minecraft 26.3, Fabric Loader ≥ 0.20.1, Fabric API, Java 25.
+
+## Building
+`./gradlew build` → `build/libs/`. See [CONTRIBUTING.md](CONTRIBUTING.md). Released under the [MIT license](LICENSE).

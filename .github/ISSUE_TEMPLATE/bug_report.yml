@@ -1,0 +1,12 @@
+name: Bug report
+description: Signaler un bug / Report a bug
+labels: [bug]
+body:
+  - type: input
+    id: version
+    attributes: { label: Version du mod et de Minecraft }
+    validations: { required: true }
+  - type: textarea
+    id: what
+    attributes: { label: Que s'est-il passé ? / What happened?, description: Étapes pour reproduire, logs ou crash report }
+    validations: { required: true }
