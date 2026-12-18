@@ -25,6 +25,9 @@ concurrency:
 jobs:
   release:
     runs-on: ubuntu-latest
+    env:
+      MODRINTH_TOKEN: ${{ secrets.MODRINTH_TOKEN }}
+      MODRINTH_ID: ${{ vars.MODRINTH_ID }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -70,7 +73,7 @@ jobs:
             --title "v${{ steps.meta.outputs.version }} (Minecraft ${{ steps.meta.outputs.mc }})" \
             --generate-notes --target "${{ github.sha }}"
       - name: Publier sur Modrinth
-        if: steps.meta.outputs.skip == 'false' && vars.MODRINTH_ID != '' && secrets.MODRINTH_TOKEN != ''
+        if: steps.meta.outputs.skip == 'false' && env.MODRINTH_ID != '' && env.MODRINTH_TOKEN != ''
         uses: Kir-Antipov/mc-publish@v3.3
         with:
           modrinth-id: ${{ vars.MODRINTH_ID }}
